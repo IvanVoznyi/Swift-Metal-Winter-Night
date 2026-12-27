@@ -1,0 +1,39 @@
+name: WinterSnow
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "16.0"
+    macOS: "13.0"
+targets:
+  WinterSnow:
+    type: application
+    platform: auto
+    supportedDestinations: [iOS, macOS]
+    sources: [WinterSnow]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.WinterSnow
+        SWIFT_VERSION: "6.0"
+        # Swift sees the C structs through this header...
+        SWIFT_OBJC_BRIDGING_HEADER: WinterSnow/Bridge/WinterSnow-Bridging-Header.h
+        # ...and the .metal files include the very same ShaderTypes.h.
+        MTL_HEADER_SEARCH_PATHS: $(SRCROOT)/WinterSnow/Bridge
+        GENERATE_INFOPLIST_FILE: YES
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGN_STYLE: Automatic
+        # Sign to Run Locally: the Mac app runs without a developer team.
+        "CODE_SIGN_IDENTITY[sdk=macosx*]": "-"
+        ENABLE_USER_SCRIPT_SANDBOXING: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Winter Snow
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+        # Lets ProMotion iPhones go above 60 fps.
+        INFOPLIST_KEY_CADisableMinimumFrameDurationOnPhone: YES
+schemes:
+  WinterSnow:
+    build:
+      targets: {WinterSnow: all}
+    run: {config: Debug}
